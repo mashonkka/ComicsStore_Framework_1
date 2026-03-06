@@ -1,0 +1,110 @@
+@baseUrl = http://localhost:5012
+@contentType = application/json
+
+###  1. Создать комикс (успех)
+POST {{baseUrl}}/api/comics
+Content-Type: {{contentType}}
+
+{
+    "title": "Человек-Паук: Возвращение домой",
+    "author": "Стэн Ли",
+    "artist": "Стив Дитко",
+    "publisher": "Marvel Comics",
+    "year": 1962,
+    "price": 2500
+}
+
+###  2. Создать ещё один комикс (успех)
+POST {{baseUrl}}/api/comics
+Content-Type: {{contentType}}
+
+{
+    "title": "Бэтмен: Тёмный рыцарь возвращается",
+    "author": "Фрэнк Миллер",
+    "artist": "Фрэнк Миллер",
+    "publisher": "DC Comics",
+    "year": 1986,
+    "price": 3200
+}
+
+###  3. Создать комикс (ошибка - отрицательная цена)
+POST {{baseUrl}}/api/comics
+Content-Type: {{contentType}}
+
+{
+    "title": "Дешёвый комикс",
+    "author": "Автор",
+    "artist": "Художник",
+    "publisher": "Издатель",
+    "year": 2024,
+    "price": -100
+}
+
+###  4. Создать комикс (ошибка - пустое название)
+POST {{baseUrl}}/api/comics
+Content-Type: {{contentType}}
+
+{
+    "title": "",
+    "author": "Автор",
+    "artist": "Художник",
+    "publisher": "Издатель",
+    "year": 2024,
+    "price": 500
+}
+
+###  5. Создать комикс (ошибка - неверный год)
+POST {{baseUrl}}/api/comics
+Content-Type: {{contentType}}
+
+{
+    "title": "Комикс из будущего",
+    "author": "Фантаст",
+    "artist": "Художник",
+    "publisher": "Издатель",
+    "year": 2100,
+    "price": 1000
+}
+
+### 6. Создать комикс (ошибка - отсутствует publisher)
+POST {{baseUrl}}/api/comics
+Content-Type: {{contentType}}
+
+{
+    "title": "Без издателя",
+    "author": "Автор",
+    "artist": "Художник",
+    "publisher": "",
+    "year": 2020,
+    "price": 800
+}
+
+###  7. Получить все комиксы
+GET {{baseUrl}}/api/comics
+Accept: {{contentType}}
+
+###  8. Получить комикс по ID (замените ID на реальный из ответа запроса 1)
+@comicId = 00000000-0000-0000-0000-000000000000
+GET {{baseUrl}}/api/comics/{{comicId}}
+Accept: {{contentType}}
+
+###  9. Получить несуществующий комикс
+GET {{baseUrl}}/api/comics/11111111-1111-1111-1111-111111111111
+Accept: {{contentType}}
+
+###  10. Создать третий комикс и проверить список
+POST {{baseUrl}}/api/comics
+Content-Type: {{contentType}}
+
+{
+    "title": "Хранители",
+    "author": "Алан Мур",
+    "artist": "Дэйв Гиббонс",
+    "publisher": "DC Comics",
+    "year": 1987,
+    "price": 4000
+}
+
+###  11. Получить обновлённый список всех комиксов
+GET {{baseUrl}}/api/comics
+Accept: {{contentType}}
